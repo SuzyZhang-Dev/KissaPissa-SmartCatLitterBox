@@ -42,5 +42,16 @@
     - [ ] We need a Python / Pip venv for the Python backend
 - Storage and database is managed by SQLite.
 
+## Machine Learning Pipeline (MLP, Draft)
+- The ideal Machine Learning initial flow should be as is. The ideal flow assumes any previous steps has been achieved:
+    1. The PIR sensor should first detect if something is present
+    2. The Camera is then enabled to snap a picture of said 'thing'.
+    3. If a Cat is present, the image / media is sent to the MLP
+
+- The MLP upon brainstorm should work like this:
+    - The MLP is trained specifically to differentiate between cats. It should have the ability to tell between two cats.
+    - Fine tuning it while keeping the KissaPissa active, using images snapped by the machine's Camera module.
+        - At this stage, the user needs to manually tag the image with what cat it is.
+
 ## Appendix
 HA  :   Home Assistent
