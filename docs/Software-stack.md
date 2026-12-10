@@ -21,14 +21,14 @@
 `Note:` Machine Learning is currently a goal under aim, not a required feature.
 
 - [ ] The backend server -- In this sense / context, is the `app` (TM). It orchestrates everything, including serving the frontend, hosting API, managing Machine Learning, and the physical user-interface -- namely, the KissaPissa.
-    - [ ] A `daemon` (for now) managing the sensors: 
-        1. [ ] Camera
-        2. [ ] Gas sensor
-        3. [ ] PIR sensor
-        4. [ ] Load cell sensors
-        5. [ ] Machine Learning 
+    - got him coffe[ ] A `daemon` (for now) managing the sensors: 
+        1. [ ] Camera               Enabled when receive signals from sensors.
+        2. [ ] Gas sensor           100% uptime
+        3. [ ] PIR sensor           100% uptime
+        4. [ ] Load cell sensors    100% uptime
+        5. [ ] Machine Learning     Debating... 
     - [ ] APIs to fetch sensors' values and outputs:
-        1. [ ] Camera
+        1. [ ] Camera   
         2. [ ] Gas sensor
         3. [ ] PIR sensor
         4. [ ] Load cell sensors
@@ -52,6 +52,11 @@
     - The MLP is trained specifically to differentiate between cats. It should have the ability to tell between two cats.
     - Fine tuning it while keeping the KissaPissa active, using images snapped by the machine's Camera module.
         - At this stage, the user needs to manually tag the image with what cat it is.
+
+## Design choices (Draft)
+- PIR is only used for enabling the Camera (perhaps along side the loadcell sensors?). The Camera should have a default 1-minute timeout of automatically shutdown if the PIR doesn't detect anything.
+- Gas sensor and Load cells is 100% uptime.
+
 
 ## Appendix
 HA  :   Home Assistent
