@@ -102,7 +102,7 @@ Just after power-on, never cleaned, gas sensor warming up, a cat in the box:
 
 1. The SEN0440 (MiCS-5524) outputs a voltage of 0–5 V. Its internal resistance falls when it meets ammonia and other gases, so the voltage **rises** with more gas.
 2. A 100 kΩ / 150 kΩ divider scales this to 0–3.0 V, and the MCP3002 converts it to a number from 0 to 1023 (see [Hardware-plan.md, section 6.2](Hardware-plan.md)).
-3. The gas driver converts the number back to the sensor's output voltage: `value_v = raw / 1023 × 3.3 × 250 / 150`.
+3. The gas driver converts the number back to the sensor's output voltage: `value_v = raw / 1024 × 3.3 × 250 / 150`. The MCP3002 datasheet gives the output code as 1024 × V<sub>in</sub> / V<sub>DD</sub>, so the divisor is 1024, as in `tests/test_gas_sensor.py`.
 4. When the box is marked as cleaned, the cleaning logic stores the first valid reading as `baseline_v`.
 5. `ratio = value_v / baseline_v`. A value of 1.00 means "as clean as right after cleaning"; 1.50 means 50 % higher.
 
